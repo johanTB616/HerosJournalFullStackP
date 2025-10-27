@@ -1,0 +1,373 @@
+/* --- 1. CONFIGURACIÓN GLOBAL Y FUENTES --- */
+body {
+    background-color: #1a1a1a; /* Fondo muy oscuro, casi negro */
+    color: #f0e68c; /* Dorado pálido/Caqui para el texto principal */
+    font-family: 'Cinzel', serif; /* Fuente de fantasía o serif fuerte */
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+/* Estilo para los textos más técnicos o de juego (como números de HP/MP) */
+.rpg-stat-name, .rpg-value {
+    font-family: monospace, 'Courier New', Courier;
+    font-size: 1.1em;
+    color: #4CAF50; /* Verde brillante para stats */
+}
+
+/* Contenedor principal para el efecto de ventana grande */
+.rpg-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    border: 4px solid #8b4513; /* Borde de madera o pergamino */
+    box-shadow: 
+        0 0 15px rgba(240, 230, 140, 0.5), /* Resplandor dorado */
+        inset 0 0 10px rgba(0, 0, 0, 0.7); /* Oscurecimiento interno */
+    background-color: #2c2c2c; /* Fondo de la ventana principal */
+    padding: 15px;
+}
+
+/* --- 2. ENCABEZADO (NAVBAR) - Barra de Estado Superior --- */
+.rpg-header {
+    /* ⬅️ CORRECCIÓN: Usa flexbox para alinear contenido y separar grupos */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000000; /* Fondo negro sólido */
+    border: 2px solid #6b523e;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Agrupación izquierda para Icono y Título */
+.header-group-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rpg-icon {
+    width: 40px; /* Tamaño ajustado para visibilidad */
+    height: 40px;
+    margin-right: 0; /* Eliminado el margen derecho redundante */
+    filter: drop-shadow(0 0 5px gold);
+    border: 1px solid #e6c646; /* Borde sutil para el icono */
+}
+
+.brand-title {
+    color: #ffffff; /* Texto blanco en la barra de título */
+    font-size: 1.5em; /* Tamaño ajustado */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1; /* Alineación vertical mejorada */
+}
+
+/* Menú de navegación como botones de un panel */
+.rpg-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.rpg-nav-item {
+    margin-left: 15px;
+}
+
+.rpg-link {
+    color: #ffd700; /* Dorado */
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 2px outset #585858; /* Efecto 3D de botón presionado (outset) */
+    background-color: #383838;
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 0.9em;
+}
+
+.rpg-link:hover, .rpg-link.active {
+    background-color: #8a2be2; /* Azul violeta para el hover/activo */
+    color: #ffffff;
+    border-style: inset; /* Efecto 3D de botón presionado (inset) */
+}
+
+/* --- 3. CONTENIDO PRINCIPAL (MAIN) - Las Ventanas --- */
+.rpg-main-content {
+    padding: 20px;
+}
+
+/* Estilo base para todas las "ventanas" o secciones de contenido */
+.rpg-window {
+    background-color: #111111; /* Fondo oscuro del marco de la ventana */
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 3px solid #6b523e; /* Marco exterior */
+    border-radius: 5px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Ventana de estado principal */
+.rpg-status-window h1 {
+    color: #ffd700;
+    text-align: center;
+    font-size: 2em;
+    margin-top: 0;
+    border-bottom: 2px solid #6b523e;
+    padding-bottom: 10px;
+}
+
+.lead {
+    text-align: center;
+    font-style: italic;
+    color: #b0c4de; /* Azul claro para la descripción */
+}
+
+/* Secciones de información/Lista (Objetivos) */
+.rpg-info-scroll h2 {
+    color: #ffd700;
+    border-left: 4px solid #ffd700;
+    padding-left: 10px;
+}
+
+.rpg-list {
+    list-style: '🛡️ '; /* Usar un ícono para la lista */
+    padding-left: 30px;
+}
+
+.rpg-list li {
+    margin-bottom: 8px;
+}
+
+.rpg-flavor-text {
+    font-style: italic;
+    color: #90ee90; /* Verde claro para el texto de ambiente */
+    margin-top: 20px;
+}
+
+/* Divisor horizontal con temática RPG */
+.rpg-divider {
+    border: none;
+    height: 1px;
+    background-color: #6b523e;
+    margin: 30px 0;
+    position: relative;
+}
+
+.rpg-divider::after {
+    content: '★';
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffd700;
+    font-size: 1.5em;
+    background-color: #2c2c2c;
+    padding: 0 10px;
+}
+
+/* --- 4. ACCESO RÁPIDO (Quicklinks) --- */
+.rpg-quick-menu h3 {
+    text-align: center;
+    color: #ff4500; /* Naranja/Rojo para advertencia o importancia */
+}
+
+.rpg-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Botones/Cartas para las secciones */
+.rpg-button {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #4b0082; /* Púrpura oscuro (Arcano) */
+    border: 3px outset #8a2be2; /* Borde biselado */
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.1s;
+}
+
+.rpg-button:hover {
+    background-color: #8a2be2;
+    border-style: inset; /* Efecto de "presionar" */
+    color: #ffd700;
+}
+
+/* --- 5. FOOTER (Barra de estado inferior/Gold) --- */
+.rpg-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000000;
+    border: 2px solid #6b523e;
+    padding: 10px 20px;
+    box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.5);
+    margin-top: 20px;
+}
+
+.rpg-gold-display {
+    padding: 5px 15px;
+    background-color: #3a3a3a;
+    border: 2px inset #9a9a9a; /* Ventana de stats */
+}
+
+.rpg-label {
+    color: #fff;
+    margin-right: 5px;
+}
+
+.rpg-value {
+    color: #ffd700; /* El color del "Gold" */
+    font-weight: bold;
+}
+
+.rpg-message-box {
+    padding: 5px 15px;
+    color: #ffffff;
+    border: 1px solid #4CAF50;
+    background-color: #222222;
+    flex-grow: 1;
+    margin-left: 20px;
+}
+
+/* --- 7. FONDOS ESPECÍFICOS RPG --- */
+
+.rpg-background-register {
+    /* Fondo para la página de registro */
+    background-image: url('/image_e7e203.jpg'); /* CORREGIDO a .jpg */
+    
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Estilos para transparencia del formulario */
+.rpg-window.rpg-info-scroll {
+    background-color: rgba(17, 17, 17, 0.9);
+    border: 3px solid #6b523e;
+}
+
+/* --- ESTILOS DEL MAESTRO BIBLIOTECARIO (ACTUALIZADOS) --- */
+
+.rpg-npc-librarian {
+    /* Posición fija para que no se mueva con el scroll */
+    position: fixed; 
+    
+    /* ⬅️ Mayor tamaño (192px x 256px) */
+    width: 192px;  
+    height: 256px; 
+    
+    /* ⬅️ Posicionamiento fijo a la izquierda (lo más cerca del borde) */
+    top: 150px; 
+    left: 5px; 
+    
+    background-repeat: no-repeat;
+    background-size: 100% 100%; /* Asegura que el sprite llene el nuevo tamaño */
+    background-position: 0 0; /* Por defecto, primer frame */
+    z-index: 100; 
+    
+    animation: none !important; 
+    transition: background-image 0.2s ease-in-out;
+}
+
+/* 1. ESTADO: DE PIE */
+.rpg-npc-librarian.standing {
+    background-image: url('/librarian_sprite_sheet1.png');
+    animation: none !important;
+}
+
+/* 2. ESTADO: ESCRIBIENDO */
+.rpg-npc-librarian.writing {
+    background-image: url('/librarian_sprite_sheet2.png');
+    animation: none !important;
+}
+
+/* 3. ESTADO: GESTO / ESPERA */
+.rpg-npc-librarian.gesturing {
+    background-image: url('/librarian_sprite_sheet3.png');
+    animation: none !important;
+}
+
+/* 4. ESTADO: CELEBRANDO (Registro exitoso) */
+.rpg-npc-librarian.celebrating {
+    background-image: url('/librarian_sprite_sheet4.png');
+    animation: simple-celebrate 0.5s steps(4) infinite; 
+}
+
+@keyframes simple-celebrate {
+    0% { background-position-x: 0; } 
+    100% { background-position-x: -192px; } 
+}
+
+/* --- ESTILO DE FONDO ESPECÍFICO PARA LOGIN --- */
+
+.rpg-background-login {
+    background-image: url('/loginback.gif'); 
+    
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+
+.rpg-background-register {
+    background-image: url('/registrerback.gif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+/* --- 6. ESTILOS ESPECÍFICOS DEL DASHBOARD --- */
+
+/* Fondo para el Dashboard (Si quieres un fondo RPG global, aunque Tailwind ya lo controla) */
+.rpg-dashboard-bg {
+    /* Si quieres un fondo temático para el Dashboard, descomentar y usar */
+    /* background-image: url('/dashboard_background.png'); 
+       background-size: cover; */
+    background-color: #1a1a1a; /* Mantiene el fondo oscuro consistente */
+}
+
+/* Encabezado principal del Dashboard (DIARIO DE AVENTURAS) */
+.dashboard-header {
+    background-color: #000000; /* Fondo negro */
+    border-bottom: 4px solid #ffd700; /* Dorado brillante */
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3); /* Sombra dorada */
+    padding: 15px 30px;
+    margin-bottom: 40px;
+}
+
+.dashboard-title {
+    color: #ffffff; 
+    text-shadow: 0 0 5px #ffd700; /* Resplandor al título */
+    font-size: 2.2em;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+/* Título de la sección central (Panel de Comando) */
+.dashboard-section-title {
+    color: #ffd700; /* Dorado principal */
+    font-size: 2em;
+    border-bottom: 2px solid #8a2be2; /* Púrpura Arcano */
+    padding-bottom: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.dashboard-subtitle {
+    font-style: italic;
+    color: #b0c4de; /* Azul claro para la descripción */
+}

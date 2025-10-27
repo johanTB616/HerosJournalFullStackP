@@ -1,0 +1,64 @@
+/* === CONTENEDOR PRINCIPAL === */
+.rpg-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* ✅ permite crecer si el contenido es más largo */
+  background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+  color: #fff;
+  overflow-y: auto; /* ✅ permite hacer scroll si es necesario */
+}
+
+/* === HEADER === */
+.rpg-header {
+  background-color: black;
+  border-bottom: 2px solid gold;
+  padding: 1rem 2rem;
+  text-align: center;
+  flex-shrink: 0; /* evita que el header empuje al main */
+}
+
+/* === MAIN CENTRADO === */
+.rpg-main-content {
+  flex: 1; /* ocupa el espacio entre header y footer */
+  display: flex;
+  justify-content: center;  /* centra horizontalmente */
+  align-items: center;      /* centra verticalmente */
+  padding: 3rem 1rem; /* más espacio para que no quede pegado arriba */
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+}
+
+/* === VENTANA RPG === */
+.rpg-window {
+  background-color: rgba(0, 0, 0, 0.9);
+  border: 2px solid gold;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  animation: appearFloat 0.8s ease-out;
+}
+
+/* === FOOTER === */
+.rpg-footer {
+  background-color: #000;
+  border-top: 2px solid gold;
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  color: #bbb;
+  flex-shrink: 0; /* asegura que no se superponga */
+}
+
+/* === ANIMACIÓN DE ENTRADA === */
+@keyframes appearFloat {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
